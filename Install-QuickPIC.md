@@ -3,8 +3,7 @@ You can either use [git](https://git-scm.com/) to clone the QuickPIC repository 
 ## Required Softwares
 Before installing QuickPIC, you need to install the following softwares where you want to run QuickPIC:
 * C and Fortran compilers
-
-[GCC](https://gcc.gnu.org/) and [Gfortran](https://gcc.gnu.org/wiki/GFortran) are suggested if you want to run QuickPIC on your local computer. 
+** [GCC](https://gcc.gnu.org/) and [Gfortran](https://gcc.gnu.org/wiki/GFortran) are suggested if you want to run QuickPIC on your local computer. 
 * The MPI library
 The [openMPI](https://www.open-mpi.org/) is suggested if you want to run QuickPIC on your local computer.
 * The HDF5 library
