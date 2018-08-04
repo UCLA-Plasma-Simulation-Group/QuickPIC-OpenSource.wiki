@@ -1,5 +1,5 @@
 ## Download QuickPIC
-You can either use [git]{https://git-scm.com/} to clone the QuickPIC repository or directly download the source code from the [QuickPIC page on Github](https://github.com/UCLA-Plasma-Simulation-Group/QuickPIC-OpenSource).
+You can either use [git](https://git-scm.com/) to clone the QuickPIC repository or directly download the source code from the [QuickPIC page on Github](https://github.com/UCLA-Plasma-Simulation-Group/QuickPIC-OpenSource).
 ## Required Softwares
 Before installing QuickPIC, you need to install the following softwares where you want to run QuickPIC:
 * C and Fortran compilers
