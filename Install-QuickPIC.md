@@ -46,8 +46,3 @@ mpirun -np nproc ./qpic.e
 ```
 
 , where `nproc` is the number of processors to be used.
-
-By default, OpenMP will use the maximum number of processors it can find
-on the MPI node.  If the user wants to control the number of threads, the
-environment variable 'OMP_NUM_THREADS' may need to be set to the maximum
-number of threads per node expected.
