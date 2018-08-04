@@ -29,3 +29,25 @@ You can compile QuickPIC from the source using "make". The file "make.GF_OPENMPI
 make
 ```
 The executable file name is `qpic.e`.
+
+## Run QuickPIC
+
+First, you should set the environmental variable OMP_NUM_THREADS to the number of threads that you want to have for each MPI node. The following command is for setting OMP_NUM_THREADS to 1 in bash shell:
+
+```
+export OMP_NUM_THREADS=1
+```
+
+The command to run QuickPIC with both MPI and OpenMP varies from
+one system to another.  One possible command when using OpenMPI is:
+
+```
+mpirun -np nproc ./qpic.e
+```
+
+, where `nproc` is the number of processors to be used.
+
+By default, OpenMP will use the maximum number of processors it can find
+on the MPI node.  If the user wants to control the number of threads, the
+environment variable 'OMP_NUM_THREADS' may need to be set to the maximum
+number of threads per node expected.
