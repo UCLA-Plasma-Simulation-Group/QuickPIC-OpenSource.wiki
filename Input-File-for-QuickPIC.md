@@ -87,9 +87,9 @@ In "qpinput.json", the "beam" is an array. Each component in "beam" is a session
 
 **"sigma_v"** : real array(3) -- The rms  values for the beam momentum in each direction.
 
-**"centroid_x"** : real array(3) -- The parameters define the centroid of the beam in x direction. The centroid along ![\xi](https://latex.codecogs.com/gif.latex?\xi)) is ![m](https://latex.codecogs.com/gif.latex?centroid_x(1)+centroid_x(2)*(\xi-\xi_0)+centroid_x(3)*(\xi-\xi_0)^2), where ![m](https://latex.codecogs.com/gif.latex?\xi_0) is the beam center in ![m](https://latex.codecogs.com/gif.latex?\xi) direction.
+**"centroid_x"** : real array(3) -- The parameters define the centroid of the beam in x direction. The centroid along ![\xi](https://latex.codecogs.com/gif.latex?\xi)) is ![m](https://latex.codecogs.com/gif.latex?centroid\_x(1)+centroid\_x(2)*(\xi-\xi_0)+centroid\_x(3)*(\xi-\xi_0)^2), where ![m](https://latex.codecogs.com/gif.latex?\xi_0) is the beam center in ![m](https://latex.codecogs.com/gif.latex?\xi) direction.
 
-**"centroid_y"** : real array(3) -- The parameters define the centroid of the beam in y direction. The centroid along ![m](https://latex.codecogs.com/gif.latex?\xi) is ![m](https://latex.codecogs.com/gif.latex?centroid_y(1)+centroid_y(2)*(\xi-\xi_0)+centroid_y(3)*(\xi-\xi_0)^2), where ![m](https://latex.codecogs.com/gif.latex?\xi_0) is the beam center in ![m](https://latex.codecogs.com/gif.latex?\xi) direction.
+**"centroid_y"** : real array(3) -- The parameters define the centroid of the beam in y direction. The centroid along ![m](https://latex.codecogs.com/gif.latex?\xi) is ![m](https://latex.codecogs.com/gif.latex?centroid\_y(1)+centroid\_y(2)*(\xi-\xi_0)+centroid\_y(3)*(\xi-\xi_0)^2), where ![m](https://latex.codecogs.com/gif.latex?\xi_0) is the beam center in ![m](https://latex.codecogs.com/gif.latex?\xi) direction.
 
 **"diag"** : session array(\*), optional -- For the beam, we have three examples for the diagnostic session:
 
@@ -115,7 +115,7 @@ In "qpinput.json", the "beam" is an array. Each component in "beam" is a session
 - **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps.
 - **"slice"** : array(\*) -- Each component is a two-componet array containing a string and an integer. The string is "xz", "yz" or "xy" indicating the slice orientation. The integer is the position of that slice in the cell number. 
 
-`**Note that the position of the center slice in x (y, z) in the box is ![m](![m](https://latex.codecogs.com/gif.latex?\xi_0)2^indx(y,z)/2 + 1).**`
+`Note that the position of the center slice in x (y, z) in the box is ![m](![m](https://latex.codecogs.com/gif.latex?\xi_0)2^indx(y,z)/2 + 1).`
 
 **Example 3 :** Particle raw data for the beam.
 ```json
