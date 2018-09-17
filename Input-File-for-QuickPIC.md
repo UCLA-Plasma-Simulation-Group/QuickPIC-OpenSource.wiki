@@ -163,6 +163,7 @@ In "qpinput.json", the "species" is an array. Each component in "species" is a s
 }
 ```
 - **"name"** : string array(\*)-- Available options are "charge" (for dumping species charge density) and "jx", "jy" and "jz" (for dumping species current densities).
+
 - **"ndump"** : ingteger -- For ndump = i, the code will dump the data every i time steps.
 
 **Example 2 :** 2D slice of the species desntiy
@@ -174,7 +175,44 @@ In "qpinput.json", the "species" is an array. Each component in "species" is a s
 }
 ```
 - **"name"** : string array(\*) -- Available options are "charge" (for dumping species charge density) and "jx", "jy" and "jz" (for dumping species current densities).
+
 - **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps.
+
 - **"slice"** : array(\*) -- Each component is a two-componet array containing a string and an integer. The string is "xz", "yz" or "xy" indicating the slice orientation. The integer is the position of that slice in the cell number. 
 
 `Note that the position of the center slice in x (y, z) in the box is ` ![m](https://latex.codecogs.com/gif.latex?2^{indx(y,z)}/2&space;&plus;&space;1).
+
+### The "field" session
+
+In the "field" session, we have the "diag" sessions for setting the diagnostics for field quantities.
+
+**"diag"** : session array(\*), optional -- For the fields, we have two examples for the diagnostic session:
+
+**Example 1 :** 3D field diagnostics
+```json
+{
+"name" : ["ex","ez"],
+"ndump" : 1
+},
+```
+- **"name"** : string array(\*)-- Available options are "ex", "ey", "ez", "bx", "by", "bz" and "psi" (which is the pseudo potention of the plasma wake).
+
+- **"ndump"** : ingteger -- For ndump = i, the code will dump the data every i time steps.
+
+**Example 2 :** 2D slice of the field.
+```json
+{
+"name" : ["ex","by","ez","psi"],
+"ndump" : 1,
+"slice" : [["xz", 129],["yz", 129]]
+}
+```
+- **"name"** : string array(\*)-- Available options are "ex", "ey", "ez", "bx", "by", "bz" and "psi" (which is the pseudo potention of the plasma wake).
+
+- **"ndump"** : ingteger -- For ndump = i, the code will dump the data every i time steps.
+
+- **"slice"** : array(\*) -- Each component is a two-componet array containing a string and an integer. The string is "xz", "yz" or "xy" indicating the slice orientation. The integer is the position of that slice in the cell number. 
+
+`Note that the position of the center slice in x (y, z) in the box is ` ![m](https://latex.codecogs.com/gif.latex?2^{indx(y,z)}/2&space;&plus;&space;1).
+
+
