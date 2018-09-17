@@ -115,7 +115,7 @@ In "qpinput.json", the "beam" is an array. Each component in "beam" is a session
 - **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps.
 - **"slice"** : array(\*) -- Each component is a two-componet array containing a string and an integer. The string is "xz", "yz" or "xy" indicating the slice orientation. The integer is the position of that slice in the cell number. 
 
-`Note that the position of the center slice in x (y, z) in the box is ![m](![m](https://latex.codecogs.com/gif.latex?\xi_0)2^indx(y,z)/2 + 1).`
+`Note that the position of the center slice in x (y, z) in the box is ![m](https://latex.codecogs.com/gif.latex?2^{indx(y,z)}/2 + 1).`
 
 **Example 3 :** Particle raw data for the beam.
 ```json
@@ -177,4 +177,4 @@ In "qpinput.json", the "species" is an array. Each component in "species" is a s
 - **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps.
 - **"slice"** : array(\*) -- Each component is a two-componet array containing a string and an integer. The string is "xz", "yz" or "xy" indicating the slice orientation. The integer is the position of that slice in the cell number. 
 
-`Note that the position of the center slice in x (y, z) in the box is ![m](![m](https://latex.codecogs.com/gif.latex?\xi_0)2^indx(y,z)/2 + 1).`
+`Note that the position of the center slice in x (y, z) in the box is ![m](https://latex.codecogs.com/gif.latex?2^{indx(y,z)}/2 + 1).`
