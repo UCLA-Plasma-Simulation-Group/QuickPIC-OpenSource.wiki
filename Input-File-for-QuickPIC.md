@@ -87,9 +87,9 @@ In "qpinput.json", the "beam" is an array. Each component in "beam" is a session
 
 **"sigma_v"** : real array(3) -- The rms  values for the beam momentum in each direction.
 
-**"centroid_x"** : real array(3) -- The parameters define the centroid of the beam in x direction. The centroid along ![\xi](https://latex.codecogs.com/gif.latex?\xi)) is ![m](https://latex.codecogs.com/gif.latex?centroid\_x(1)*(\xi-\xi_0)^2)+centroid\_x(2)*(\xi-\xi_0)+centroid\_x(3), where ![m](https://latex.codecogs.com/gif.latex?\xi_0) is the beam center in ![m](https://latex.codecogs.com/gif.latex?\xi) direction.
+**"centroid_x"** : real array(3) -- The parameters define the centroid of the beam in x direction. The centroid along ![\xi](https://latex.codecogs.com/gif.latex?\xi)) is ![m](https://latex.codecogs.com/gif.latex?centroid\_x(1)*(\xi-\xi_0)^2)+centroid\_x(2)*(\xi-\xi_0)+centroid\_x(3)), where ![m](https://latex.codecogs.com/gif.latex?\xi_0) is the beam center in ![m](https://latex.codecogs.com/gif.latex?\xi) direction.
 
-**"centroid_y"** : real array(3) -- The parameters define the centroid of the beam in y direction. The centroid along ![m](https://latex.codecogs.com/gif.latex?\xi) is ![m](https://latex.codecogs.com/gif.latex?centroid\_y(1)*(\xi-\xi_0)^2)+centroidn\_y(2)*(\xi-\xi_0)+centroid\_y(3), where ![m](https://latex.codecogs.com/gif.latex?\xi_0) is the beam center in ![m](https://latex.codecogs.com/gif.latex?\xi) direction.
+**"centroid_y"** : real array(3) -- The parameters define the centroid of the beam in y direction. The centroid along ![m](https://latex.codecogs.com/gif.latex?\xi) is ![m](https://latex.codecogs.com/gif.latex?centroid\_y(1)*(\xi-\xi_0)^2)+centroidn\_y(2)*(\xi-\xi_0)+centroid\_y(3)), where ![m](https://latex.codecogs.com/gif.latex?\xi\_0) is the beam center in ![m](https://latex.codecogs.com/gif.latex?\xi) direction.
 
 **"diag"** : session array(\*), optional -- For the beam, we have three examples for the diagnostic session:
 
