@@ -157,7 +157,7 @@ In "qpinput.json", the "beam" is an array. Each component in "beam" is a session
 
 **"center"** : real array(3) -- The coordinates of the beam center.
 
-`Note that the value of center(3) is the ![m](https://latex.codecogs.com/gif.latex?\xi_0) for initializing the beam centroid.`
+`Note that the value of center(3) is the` ![m](https://latex.codecogs.com/gif.latex?\xi_0) `for initializing the beam centroid.`
 
 **"sigma"** : real array(2) -- The rms values for the beam size in transverse directions.
 
