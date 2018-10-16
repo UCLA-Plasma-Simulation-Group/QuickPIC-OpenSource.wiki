@@ -77,7 +77,7 @@ In "qpinput.json", the "beam" is an array. Each component in "beam" is a session
 
 **"gamma"** : real -- The Lorentz facter for the average energy of the particle beam.
 
-**"peak_density"** : real -- The peak beam density 2.5,
+**"peak_density"** : real -- The peak beam density.
 
 **"quiet_start"** : logical -- If it is true, the code will initialize the beam particles using the "quiet start" method.
 
@@ -101,7 +101,7 @@ In "qpinput.json", the "beam" is an array. Each component in "beam" is a session
 }
 ```
 - **"name"** : string array(\*)-- Available option is "charge" for dumping beam charge density.
-- **"ndump"** : ingteger -- For ndump = i, the code will dump the data every i time steps.
+- **"ndump"** : ingteger -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
 
 **Example 2 :** 2D slice of the beam charge desntiy
 ```json
@@ -112,7 +112,7 @@ In "qpinput.json", the "beam" is an array. Each component in "beam" is a session
 }
 ```
 - **"name"** : string array(\*) -- Available option is "charge" for dumping beam charge density.
-- **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps.
+- **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
 - **"slice"** : array(\*) -- Each component is a two-componet array containing a string and an integer. The string is "xz", "yz" or "xy" indicating the slice orientation. The integer is the position of that slice in the cell number. 
 
 `Note that the position of the center slice in x (y, z) in the box is ` ![m](https://latex.codecogs.com/gif.latex?2^{indx(y,z)}/2&space;&plus;&space;1).
@@ -126,7 +126,157 @@ In "qpinput.json", the "beam" is an array. Each component in "beam" is a session
 }
 ```
 - **"name"** : string array(\*) -- Available option is "raw" for dumping beam particla raw data
-- **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps.
+- **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
+- **"sample"** : For sample = i, the code will dump one particle raw data from every i particles.
+
+#### 2. Transversely bi-Gaussian and longitudinally piece-wise Beam
+
+**"profile"** : 1 -- The profile ID for transversely bi-Gaussian and longitudinally piece-wise beam with the same charge for each beam particle.
+
+**"evolution"** :  logical -- If it is true, the code will push the beam particles every time step.
+
+**"np"** : integer array(3) -- The product of three components is the total number of simulated particles for this beam.
+
+**"npmax"** : integer -- The number of particles the code will allocate memory for  each MPI processors.
+
+**"q"** : real -- The charge for each beam particle. E.g., it is -1.0 for an electron and 1.0 for a proton or positron.
+
+**"m"** : real -- The rest mass for each beam particle. E.g. it is 1.0 for an electron and 1836.15267389 for a proton.
+
+**"gamma"** : real -- The Lorentz facter for the average energy of the particle beam.
+
+**"peak_density"** : real -- The beam density is the product of "peak_density" and "piecewise_fz".
+
+**"piecewise_fz"** : real array(\*) -- The longitudinal piecewise density values for the beam.
+
+**"piecewise_z"** : real array(\*) -- The longitudinal piecewise z values for the beam.
+
+`Note that this array should be monotonically increasing. The size of "piecewise_density" should be the same as the size of "piecewise_s"`
+
+**"quiet_start"** : logical -- If it is true, the code will initialize the beam particles using the "quiet start" method.
+
+**"center"** : real array(3) -- The coordinates of the beam center.
+
+`Note that the value of center(3) is the ![m](https://latex.codecogs.com/gif.latex?\xi_0) for initializing the beam centroid.`
+
+**"sigma"** : real array(2) -- The rms values for the beam size in transverse directions.
+
+**"sigma_v"** : real array(3) -- The rms values for the beam momentum in all directions.
+
+**"centroid_x"** : real array(3) -- The parameters define the centroid of the beam in x direction. The centroid along ![\xi](https://latex.codecogs.com/gif.latex?\xi)) is ![m](https://latex.codecogs.com/gif.latex?centroid\_x(1)+centroid\_x(2)*(\xi-\xi_0)+centroid\_x(3)*(\xi-\xi_0)^2), where ![m](https://latex.codecogs.com/gif.latex?\xi_0) is the beam center in ![m](https://latex.codecogs.com/gif.latex?\xi) direction.
+
+**"centroid_y"** : real array(3) -- The parameters define the centroid of the beam in y direction. The centroid along ![m](https://latex.codecogs.com/gif.latex?\xi) is ![m](https://latex.codecogs.com/gif.latex?centroid\_y(1)+centroid\_y(2)*(\xi-\xi_0)+centroid\_y(3)*(\xi-\xi_0)^2), where ![m](https://latex.codecogs.com/gif.latex?\xi_0) is the beam center in ![m](https://latex.codecogs.com/gif.latex?\xi) direction.
+
+**"diag"** : session array(\*), optional -- For the beam, we have three examples for the diagnostic session:
+
+**Example 1 :** 3D beam charge desntiy
+```json
+{
+"name" : ["charge"],
+"ndump" : 1
+}
+```
+- **"name"** : string array(\*)-- Available option is "charge" for dumping beam charge density.
+- **"ndump"** : ingteger -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
+
+**Example 2 :** 2D slice of the beam charge desntiy
+```json
+{
+"name" : ["charge"],
+"ndump" : 1,
+"slice" : [["xz", 129],["yz",129],["xy",20]]
+}
+```
+- **"name"** : string array(\*) -- Available option is "charge" for dumping beam charge density.
+- **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
+- **"slice"** : array(\*) -- Each component is a two-componet array containing a string and an integer. The string is "xz", "yz" or "xy" indicating the slice orientation. The integer is the position of that slice in the cell number. 
+
+`Note that the position of the center slice in x (y, z) in the box is ` ![m](https://latex.codecogs.com/gif.latex?2^{indx(y,z)}/2&space;&plus;&space;1).
+
+**Example 3 :** Particle raw data for the beam.
+```json
+{
+"name" : ["raw"],
+"ndump" : 1,
+"sample" : 10
+}
+```
+- **"name"** : string array(\*) -- Available option is "raw" for dumping beam particla raw data
+- **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
+- **"sample"** : For sample = i, the code will dump one particle raw data from every i particles.
+
+#### 3. Longitudinally Gaussian Beam with Twiss parameters
+
+**"profile"** : 2 -- The profile ID for longitudinally Gaussian beam with Twiss parameters. Each beam particle has the same charge.
+
+**"evolution"** :  logical -- If it is true, the code will push the beam particles every time step.
+
+**"np"** : integer array(3) -- The product of three components is the total number of simulated particles for this beam.
+
+**"npmax"** : integer -- The number of particles the code will allocate memory for  each MPI processors.
+
+**"q"** : real -- The charge for each beam particle. E.g., it is -1.0 for an electron and 1.0 for a proton or positron.
+
+**"m"** : real -- The rest mass for each beam particle. E.g. it is 1.0 for an electron and 1836.15267389 for a proton.
+
+**"gamma"** : real -- The Lorentz facter for the average energy of the particle beam.
+
+**"peak_density"** : real -- The peak beam density.
+
+**"quiet_start"** : logical -- If it is true, the code will initialize the beam particles using the "quiet start" method.
+
+**"center"** : real array(3) -- The coordinates of the beam center.
+
+**"sigmaz"** : real -- The rms value for the beam size in z direction.
+
+**"sigma_vz"** : real -- The rms value for the beam momentum in z direction.
+
+**"alpha"** : real array(2) -- The alpha parameter for the beam in two transverse directions. 
+
+**"beta"** : real array(2) -- The beta parameter for the beam in two transverse directions. 
+
+`Note that beta is normalized by the plasma skin depth.`
+
+**"emittance"** : real array(2) -- The normalized emittance for the beam in two transverse directions.
+
+`Note that emittance is normalized by the plasma skin depth.`
+
+**"diag"** : session array(\*), optional -- For the beam, we have three examples for the diagnostic session:
+
+**Example 1 :** 3D beam charge desntiy
+```json
+{
+"name" : ["charge"],
+"ndump" : 1
+}
+```
+- **"name"** : string array(\*)-- Available option is "charge" for dumping beam charge density.
+- **"ndump"** : ingteger -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
+
+**Example 2 :** 2D slice of the beam charge desntiy
+```json
+{
+"name" : ["charge"],
+"ndump" : 1,
+"slice" : [["xz", 129],["yz",129],["xy",20]]
+}
+```
+- **"name"** : string array(\*) -- Available option is "charge" for dumping beam charge density.
+- **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
+- **"slice"** : array(\*) -- Each component is a two-componet array containing a string and an integer. The string is "xz", "yz" or "xy" indicating the slice orientation. The integer is the position of that slice in the cell number. 
+
+`Note that the position of the center slice in x (y, z) in the box is ` ![m](https://latex.codecogs.com/gif.latex?2^{indx(y,z)}/2&space;&plus;&space;1).
+
+**Example 3 :** Particle raw data for the beam.
+```json
+{
+"name" : ["raw"],
+"ndump" : 1,
+"sample" : 10
+}
+```
+- **"name"** : string array(\*) -- Available option is "raw" for dumping beam particla raw data
+- **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
 - **"sample"** : For sample = i, the code will dump one particle raw data from every i particles.
 
 ### The "species" session
@@ -143,7 +293,7 @@ In "qpinput.json", the "species" is an array. Each component in "species" is a s
 
 **"m"** : real -- The rest mass for each plasma particle. E.g. it is 1.0 for an electron and 1836.15267389 for a proton.
 
-**"density"** : real -- The density of the plasma particle.
+**"density"** : real -- The density of the plasma.
 
 **"longitudinal_profile"** : string -- It can be "uniform" or "piecewise".
 
@@ -151,7 +301,7 @@ In "qpinput.json", the "species" is an array. Each component in "species" is a s
 
 **"piecewise_s"** : real array(\*) -- The s array for the longitudinal piecewise plasma profile.
 
-`Note that minimum value of this arry should not be larger than 0.0 and the maximum value should not be smaller than "time" in the "simulation" session. This array should also be monotonically increasing.`
+`Note that minimum value of this array should not be larger than 0.0 and the maximum value should not be smaller than "time" in the "simulation" session. This array should be monotonically increasing. The size of "piecewise_density" should be the same as that of "piecewise_s"`
 
 **"diag"** : session array(\*), optional -- For the species, we have two examples for the diagnostic session:
 
@@ -164,7 +314,7 @@ In "qpinput.json", the "species" is an array. Each component in "species" is a s
 ```
 - **"name"** : string array(\*)-- Available options are "charge" (for dumping species charge density) and "jx", "jy" and "jz" (for dumping species current densities).
 
-- **"ndump"** : ingteger -- For ndump = i, the code will dump the data every i time steps.
+- **"ndump"** : ingteger -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
 
 **Example 2 :** 2D slice of the species desntiy
 ```json
@@ -176,7 +326,174 @@ In "qpinput.json", the "species" is an array. Each component in "species" is a s
 ```
 - **"name"** : string array(\*) -- Available options are "charge" (for dumping species charge density) and "jx", "jy" and "jz" (for dumping species current densities).
 
-- **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps.
+- **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
+
+- **"slice"** : array(\*) -- Each component is a two-componet array containing a string and an integer. The string is "xz", "yz" or "xy" indicating the slice orientation. The integer is the position of that slice in the cell number. 
+
+`Note that the position of the center slice in x (y, z) in the box is ` ![m](https://latex.codecogs.com/gif.latex?2^{indx(y,z)}/2&space;&plus;&space;1).
+
+#### 2. Hollow Channel with Sharp Edge
+
+**"profile"** : 10 -- The profile ID for the hollow channel with sharp edge.
+
+**"ppc"** : integer array(2) -- The numbers of simulated particles per cell in x and y directions.
+
+**"q"** : real -- The charge for each plamsa particle. E.g., it is -1.0 for an electron.
+
+**"m"** : real -- The rest mass for each plasma particle. E.g. it is 1.0 for an electron and 1836.15267389 for a proton.
+
+**"density"** : real -- The density of the plasma.
+
+**"longitudinal_profile"** : string -- It can be "uniform" or "piecewise".
+
+**"piecewise_density"** : real array(\*) -- The density array for the longitudinal piecewise plasma profile.
+
+**"piecewise_s"** : real array(\*) -- The s array for the longitudinal piecewise plasma profile.
+
+`Note that minimum value of this array should not be larger than 0.0 and the maximum value should not be smaller than "time" in the "simulation" session. This array should be monotonically increasing. The size of "piecewise_density" should be the same as that of "piecewise_s"`
+
+**"center"** : real array(2) -- The center of the hollow channel.
+
+**"inner_radius"** : real array(2) -- The inner ellipse radii of the hollow channel.
+
+**"outer_radius"** : real array(2) -- The outer ellipse radii of the hollow channel.
+
+**"diag"** : session array(\*), optional -- For the species, we have two examples for the diagnostic session:
+
+**Example 1 :** 3D desntiy diagnostics for the species
+```json
+{
+"name" : ["charge","jx"],
+"ndump" : 1
+}
+```
+- **"name"** : string array(\*)-- Available options are "charge" (for dumping species charge density) and "jx", "jy" and "jz" (for dumping species current densities).
+
+- **"ndump"** : ingteger -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
+
+**Example 2 :** 2D slice of the species desntiy
+```json
+{
+"name" : ["charge"],
+"ndump" : 1,
+"slice" : [["xz", 129],["yz",129]]
+}
+```
+- **"name"** : string array(\*) -- Available options are "charge" (for dumping species charge density) and "jx", "jy" and "jz" (for dumping species current densities).
+
+- **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
+
+- **"slice"** : array(\*) -- Each component is a two-componet array containing a string and an integer. The string is "xz", "yz" or "xy" indicating the slice orientation. The integer is the position of that slice in the cell number. 
+
+`Note that the position of the center slice in x (y, z) in the box is ` ![m](https://latex.codecogs.com/gif.latex?2^{indx(y,z)}/2&space;&plus;&space;1).
+
+#### 3. Hollow Channel with a Gaussian Wall 
+
+**"profile"** : 11 -- The profile ID for the hollow channel with a Gaussian wall
+
+**"ppc"** : integer array(2) -- The numbers of simulated particles per cell in x and y directions.
+
+**"q"** : real -- The charge for each plamsa particle. E.g., it is -1.0 for an electron.
+
+**"m"** : real -- The rest mass for each plasma particle. E.g. it is 1.0 for an electron and 1836.15267389 for a proton.
+
+**"density"** : real -- The density of the plasma.
+
+**"longitudinal_profile"** : string -- It can be "uniform" or "piecewise".
+
+**"piecewise_density"** : real array(\*) -- The density array for the longitudinal piecewise plasma profile.
+
+**"piecewise_s"** : real array(\*) -- The s array for the longitudinal piecewise plasma profile.
+
+`Note that minimum value of this array should not be larger than 0.0 and the maximum value should not be smaller than "time" in the "simulation" session. This array should be monotonically increasing. The size of "piecewise_density" should be the same as that of "piecewise_s"`
+
+**"center"** : real array(2) -- The center of the hollow channel.
+
+**"radius"** : real -- The radius of the hollow channel (distance between the center of the channel and the center of the wall).
+
+**"width"** : real -- The rms width of the wall.
+
+**"diag"** : session array(\*), optional -- For the species, we have two examples for the diagnostic session:
+
+**Example 1 :** 3D desntiy diagnostics for the species
+```json
+{
+"name" : ["charge","jx"],
+"ndump" : 1
+}
+```
+- **"name"** : string array(\*)-- Available options are "charge" (for dumping species charge density) and "jx", "jy" and "jz" (for dumping species current densities).
+
+- **"ndump"** : ingteger -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
+
+**Example 2 :** 2D slice of the species desntiy
+```json
+{
+"name" : ["charge"],
+"ndump" : 1,
+"slice" : [["xz", 129],["yz",129]]
+}
+```
+- **"name"** : string array(\*) -- Available options are "charge" (for dumping species charge density) and "jx", "jy" and "jz" (for dumping species current densities).
+
+- **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
+
+- **"slice"** : array(\*) -- Each component is a two-componet array containing a string and an integer. The string is "xz", "yz" or "xy" indicating the slice orientation. The integer is the position of that slice in the cell number. 
+
+`Note that the position of the center slice in x (y, z) in the box is ` ![m](https://latex.codecogs.com/gif.latex?2^{indx(y,z)}/2&space;&plus;&space;1).
+
+#### 4. Hollow Channel with a Piecewise radial profile
+
+**"profile"** : 12 -- The profile ID for the hollow channel with a piecewise radial profile.
+
+**"ppc"** : integer array(2) -- The numbers of simulated particles per cell in x and y directions.
+
+**"q"** : real -- The charge for each plamsa particle. E.g., it is -1.0 for an electron.
+
+**"m"** : real -- The rest mass for each plasma particle. E.g. it is 1.0 for an electron and 1836.15267389 for a proton.
+
+**"density"** : real -- The density of the plasma is the product of "density" and "piecewise_radial_density".
+
+**"longitudinal_profile"** : string -- It can be "uniform" or "piecewise".
+
+**"piecewise_density"** : real array(\*) -- The density array for the longitudinal piecewise plasma profile.
+
+**"piecewise_s"** : real array(\*) -- The s array for the longitudinal piecewise plasma profile.
+
+`Note that minimum value of this array should not be larger than 0.0 and the maximum value should not be smaller than "time" in the "simulation" session. This array should be monotonically increasing. The size of "piecewise_density" should be the same as that of "piecewise_s"`
+
+**"center"** : real array(2) -- The center of the hollow channel.
+
+**"piecewise_radial_density"** : real array(\*) -- The density array for the radial piecewise plasma profile.
+
+**"piecewise_r"** : real array(\*) -- The r array for the radial piecewise plasma profile.
+
+`This array should be monotonically increasing. The size of "piecewise_radial_density" should be the same as that of "piecewise_r"`
+
+**"diag"** : session array(\*), optional -- For the species, we have two examples for the diagnostic session:
+
+**Example 1 :** 3D desntiy diagnostics for the species
+```json
+{
+"name" : ["charge","jx"],
+"ndump" : 1
+}
+```
+- **"name"** : string array(\*)-- Available options are "charge" (for dumping species charge density) and "jx", "jy" and "jz" (for dumping species current densities).
+
+- **"ndump"** : ingteger -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
+
+**Example 2 :** 2D slice of the species desntiy
+```json
+{
+"name" : ["charge"],
+"ndump" : 1,
+"slice" : [["xz", 129],["yz",129]]
+}
+```
+- **"name"** : string array(\*) -- Available options are "charge" (for dumping species charge density) and "jx", "jy" and "jz" (for dumping species current densities).
+
+- **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
 
 - **"slice"** : array(\*) -- Each component is a two-componet array containing a string and an integer. The string is "xz", "yz" or "xy" indicating the slice orientation. The integer is the position of that slice in the cell number. 
 
@@ -197,7 +514,7 @@ In the "field" session, we have the "diag" sessions for setting the diagnostics 
 ```
 - **"name"** : string array(\*)-- Available options are "ex", "ey", "ez", "bx", "by", "bz" and "psi" (which is the pseudo potention of the plasma wake).
 
-- **"ndump"** : ingteger -- For ndump = i, the code will dump the data every i time steps.
+- **"ndump"** : ingteger -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
 
 **Example 2 :** 2D slice of the field.
 ```json
@@ -209,7 +526,7 @@ In the "field" session, we have the "diag" sessions for setting the diagnostics 
 ```
 - **"name"** : string array(\*)-- Available options are "ex", "ey", "ez", "bx", "by", "bz" and "psi" (which is the pseudo potention of the plasma wake).
 
-- **"ndump"** : ingteger -- For ndump = i, the code will dump the data every i time steps.
+- **"ndump"** : ingteger -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
 
 - **"slice"** : array(\*) -- Each component is a two-componet array containing a string and an integer. The string is "xz", "yz" or "xy" indicating the slice orientation. The integer is the position of that slice in the cell number. 
 
