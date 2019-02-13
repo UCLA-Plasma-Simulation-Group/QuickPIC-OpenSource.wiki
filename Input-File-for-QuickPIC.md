@@ -125,7 +125,7 @@ In "qpinput.json", the "beam" is an array. Each component in "beam" is a session
 "sample" : 10
 }
 ```
-- **"name"** : string array(\*) -- Available option is "raw" for dumping beam particla raw data
+- **"name"** : string array(\*) -- Available option is "raw" for dumping beam particle raw data
 - **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
 - **"sample"** : For sample = i, the code will dump one particle raw data from every i particles.
 
@@ -201,7 +201,7 @@ In "qpinput.json", the "beam" is an array. Each component in "beam" is a session
 "sample" : 10
 }
 ```
-- **"name"** : string array(\*) -- Available option is "raw" for dumping beam particla raw data
+- **"name"** : string array(\*) -- Available option is "raw" for dumping beam particle raw data
 - **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
 - **"sample"** : For sample = i, the code will dump one particle raw data from every i particles.
 
@@ -275,7 +275,7 @@ In "qpinput.json", the "beam" is an array. Each component in "beam" is a session
 "sample" : 10
 }
 ```
-- **"name"** : string array(\*) -- Available option is "raw" for dumping beam particla raw data
+- **"name"** : string array(\*) -- Available option is "raw" for dumping beam particle raw data
 - **"ndump"** : integer -- For ndump = i, the code will dump the data every i time steps. If i = 0, the code will not dump the data.
 - **"sample"** : For sample = i, the code will dump one particle raw data from every i particles.
 
@@ -289,7 +289,7 @@ In "qpinput.json", the "species" is an array. Each component in "species" is a s
 
 **"ppc"** : integer array(2) -- The numbers of simulated particles per cell in x and y directions.
 
-**"q"** : real -- The charge for each plamsa particle. E.g., it is -1.0 for an electron.
+**"q"** : real -- The charge for each plasma particle. E.g., it is -1.0 for an electron.
 
 **"m"** : real -- The rest mass for each plasma particle. E.g. it is 1.0 for an electron and 1836.15267389 for a proton.
 
@@ -298,6 +298,8 @@ In "qpinput.json", the "species" is an array. Each component in "species" is a s
 **"longitudinal_profile"** : string -- It can be "uniform" or "piecewise".
 
 **"piecewise_density"** : real array(\*) -- The density array for the longitudinal piecewise plasma profile.
+
+`Note that the actual plasma density will be the product of the "density" value and "piecewise_density" value.`
 
 **"piecewise_s"** : real array(\*) -- The s array for the longitudinal piecewise plasma profile.
 
@@ -338,7 +340,7 @@ In "qpinput.json", the "species" is an array. Each component in "species" is a s
 
 **"ppc"** : integer array(2) -- The numbers of simulated particles per cell in x and y directions.
 
-**"q"** : real -- The charge for each plamsa particle. E.g., it is -1.0 for an electron.
+**"q"** : real -- The charge for each plasma particle. E.g., it is -1.0 for an electron.
 
 **"m"** : real -- The rest mass for each plasma particle. E.g. it is 1.0 for an electron and 1836.15267389 for a proton.
 
@@ -347,6 +349,8 @@ In "qpinput.json", the "species" is an array. Each component in "species" is a s
 **"longitudinal_profile"** : string -- It can be "uniform" or "piecewise".
 
 **"piecewise_density"** : real array(\*) -- The density array for the longitudinal piecewise plasma profile.
+
+`Note that the actual plasma density will be the product of the "density" value and "piecewise_density" value.`
 
 **"piecewise_s"** : real array(\*) -- The s array for the longitudinal piecewise plasma profile.
 
@@ -393,7 +397,7 @@ In "qpinput.json", the "species" is an array. Each component in "species" is a s
 
 **"ppc"** : integer array(2) -- The numbers of simulated particles per cell in x and y directions.
 
-**"q"** : real -- The charge for each plamsa particle. E.g., it is -1.0 for an electron.
+**"q"** : real -- The charge for each plasma particle. E.g., it is -1.0 for an electron.
 
 **"m"** : real -- The rest mass for each plasma particle. E.g. it is 1.0 for an electron and 1836.15267389 for a proton.
 
@@ -402,6 +406,8 @@ In "qpinput.json", the "species" is an array. Each component in "species" is a s
 **"longitudinal_profile"** : string -- It can be "uniform" or "piecewise".
 
 **"piecewise_density"** : real array(\*) -- The density array for the longitudinal piecewise plasma profile.
+
+`Note that the actual plasma density will be the product of the "density" value and "piecewise_density" value.`
 
 **"piecewise_s"** : real array(\*) -- The s array for the longitudinal piecewise plasma profile.
 
@@ -448,7 +454,7 @@ In "qpinput.json", the "species" is an array. Each component in "species" is a s
 
 **"ppc"** : integer array(2) -- The numbers of simulated particles per cell in x and y directions.
 
-**"q"** : real -- The charge for each plamsa particle. E.g., it is -1.0 for an electron.
+**"q"** : real -- The charge for each plasma particle. E.g., it is -1.0 for an electron.
 
 **"m"** : real -- The rest mass for each plasma particle. E.g. it is 1.0 for an electron and 1836.15267389 for a proton.
 
@@ -458,6 +464,8 @@ In "qpinput.json", the "species" is an array. Each component in "species" is a s
 
 **"piecewise_density"** : real array(\*) -- The density array for the longitudinal piecewise plasma profile.
 
+`Note that the actual plasma density will be the product of the "density" value and "piecewise_density" value and "piecewise_radial_density" value.`
+
 **"piecewise_s"** : real array(\*) -- The s array for the longitudinal piecewise plasma profile.
 
 `Note that minimum value of this array should not be larger than 0.0 and the maximum value should not be smaller than "time" in the "simulation" session. This array should be monotonically increasing. The size of "piecewise_density" should be the same as that of "piecewise_s"`
@@ -465,6 +473,8 @@ In "qpinput.json", the "species" is an array. Each component in "species" is a s
 **"center"** : real array(2) -- The center of the hollow channel.
 
 **"piecewise_radial_density"** : real array(\*) -- The density array for the radial piecewise plasma profile.
+
+`Note that the actual plasma density will be the product of the "density" value and "piecewise_density" value and "piecewise_radial_density" value.`
 
 **"piecewise_r"** : real array(\*) -- The r array for the radial piecewise plasma profile.
 
