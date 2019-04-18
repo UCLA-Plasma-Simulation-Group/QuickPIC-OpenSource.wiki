@@ -20,7 +20,7 @@ You can find the HDF5 library [here](https://support.hdfgroup.org/HDF5/). You ha
 
 ### JSON-Fortran library
 
-[JSON-Fortran](https://github.com/jacobwilliams/json-fortran) is an open source code on Github.
+[JSON-Fortran](https://github.com/jacobwilliams/json-fortran) is an open source code on Github. The version 6.3.0 is recommended. The newer versions of JSON-Fortran have not been tested.
 
 ## Compile QuickPIC
 
